@@ -6,15 +6,39 @@ import Login from "./pages/Login/Login.jsx";
 import Map2 from "./pages/Map2.jsx";
 import Map from "./pages/Map.jsx";
 import Map3 from "./pages/Map3.jsx";
+import AllowedTo from "./components/AllowedTo.jsx";
 const App = () => {
   let def = <DefaultApp hi="hi">Hello</DefaultApp>;
   // console.log(def);
   return (
     // <div className="app">
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/def" element={def} />
+      <Route
+        path="/"
+        element={
+          <AllowedTo resource="platform" action="access" no="/login">
+            <Home />
+          </AllowedTo>
+        }
+      />
+      <Route
+        path="/def"
+        element={
+          <AllowedTo resource="platform" action="access" no="/login">
+            def
+          </AllowedTo>
+        }
+      />
       <Route path="/login" element={<Login />} />
+
+      <Route
+        path="/createUser"
+        element={
+          <AllowedTo resource="platform" action="access" no="/login">
+            <Register />
+          </AllowedTo>
+        }
+      />
       {/* <Route path="/map2" element={<Map2 />} /> */}
       {/* <Route path="/map" element={<Map />} /> */}
       {/* <Route path="/map3" element={<Map3 />} /> */}

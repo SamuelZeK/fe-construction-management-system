@@ -1,0 +1,25 @@
+.filter-options-container {
+  width: 25%;
+  height: 70vh;
+  border-radius: 20px;
+  .filter-options-header {
+    font-size: 1.25em;
+    text-align: center;
+    font-weight: 400;
+  }
+  .filter-options-item,
+  .filter-options-subitem {
+    height: 30px;
+  }
+  .filter-options-item {
+    font-weight: 500;
+  }
+  .filter-options-subitem {
+    font-weight: 300;
+  }
+  .checkbox {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+  }
+}

@@ -1,7 +1,9 @@
-import { useContext } from "react";
+import useStoreContext from "./useStoreContext.js";
 
 function useAuth() {
-  return useContext(AuthContext);
+  const { firstName, lastName, role, email } = useStoreContext();
+  const user = { firstName, lastName, role, email };
+  return user;
 }
 
-export { useAuth };
+export default useAuth;

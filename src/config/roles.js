@@ -38,6 +38,9 @@ const ROLES = {
       view: true,
       create: true,
     },
+    platform: {
+      access: true,
+    },
   },
   admin: {
     users: {
@@ -73,6 +76,9 @@ const ROLES = {
       view: true,
       create: true,
     },
+    platform: {
+      access: true,
+    },
   },
   contractor: {
     users: {
@@ -94,10 +100,16 @@ const ROLES = {
         user.id == project.contractor || instruction.audience.includes(user.id),
       create: (user, [instruction, project]) => user.id == project.contractor,
     },
+    platform: {
+      access: true,
+    },
   },
   crews: {
     instructions: {
       view: (user, instruction) => instruction.audience.includes(user.id),
+    },
+    platform: {
+      access: true,
     },
   },
 };

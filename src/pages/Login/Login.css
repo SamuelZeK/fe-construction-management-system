@@ -77,12 +77,27 @@
       border-radius: 10px;
       display: block;
       box-sizing: border-box;
+      padding: 3px;
+    }
+    [type="submit"] {
+      cursor: pointer;
+      width: 50%;
+      transform: translate(50%);
+    }
+    .password-icon {
+      position: absolute;
+      right: 10px;
+      width: 60px;
+      height: 60px;
+      bottom: 10px;
+      cursor: pointer;
     }
   }
   .error {
     color: red;
     position: relative;
     bottom: 0;
+    text-align: center;
     left: 0;
     width: 100%;
     font-size: 1.5em;
