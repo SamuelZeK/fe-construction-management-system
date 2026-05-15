@@ -12,8 +12,8 @@ function hasPermission(user, resource, data, action) {
 
 function AllowedTo({ children, resource, data, action, no = false }) {
   const user = useAuth();
-  console.log("from allowed to");
-  console.log(user);
+  // console.log("from allowed to");
+  // console.log(user);
   return hasPermission(user, resource, data, action) ? (
     children
   ) : typeof no == "string" ? (

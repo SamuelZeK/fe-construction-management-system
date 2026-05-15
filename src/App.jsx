@@ -7,6 +7,7 @@ import Map2 from "./pages/Map2.jsx";
 import Map from "./pages/Map.jsx";
 import Map3 from "./pages/Map3.jsx";
 import AllowedTo from "./components/AllowedTo.jsx";
+import Crews from "./pages/Crews/Crews.jsx";
 const App = () => {
   let def = <DefaultApp hi="hi">Hello</DefaultApp>;
   // console.log(def);
@@ -36,6 +37,15 @@ const App = () => {
         element={
           <AllowedTo resource="platform" action="access" no="/login">
             <Register />
+          </AllowedTo>
+        }
+      />
+
+      <Route
+        path="/crews"
+        element={
+          <AllowedTo resource="platform" action="access" no="/login">
+            <Crews />
           </AllowedTo>
         }
       />

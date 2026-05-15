@@ -5,15 +5,15 @@ const StoreContext = createContext(null);
 
 function StoreContextProvider({ children }) {
   const [token, setToken] = useState(localStorage.getItem("token"));
-  console.log("token from storecontextprovider", token);
+  // console.log("token from storecontextprovider", token);
   const [firstName, setFirstName] = useState(localStorage.getItem("firstName"));
   const [lastName, setLastName] = useState(localStorage.getItem("lastName"));
   const [email, setEmail] = useState(localStorage.getItem("email"));
   const [role, setRole] = useState(localStorage.getItem("role"));
   const baseUrl = import.meta.env.VITE_BACKEND_API;
-  console.log("baseUrl", baseUrl);
-  console.log("axios.defaults", axios.defaults);
-  console.log("axios.defaults.baseURL", axios.defaults.baseURL);
+  // console.log("baseUrl", baseUrl);
+  // console.log("axios.defaults", axios.defaults);
+  // console.log("axios.defaults.baseURL", axios.defaults.baseURL);
   const authHeader = (tok) => ({ Authorization: `Bearer ${tok}` });
 
   async function getProjects({ contractorName, contractorEmail, projectName }) {
@@ -22,10 +22,11 @@ function StoreContextProvider({ children }) {
         parms: { contractorName, contractorEmail, projectName },
         headers: authHeader(token),
       });
-      return response;
+      response = { success: true, ...response };
     } catch (error) {
-      console.log("Error fetching project/s", error);
+      response = { success: false, message: "Error fetching project/s" };
     }
+    return response;
   }
 
   async function getContractors({
@@ -38,22 +39,26 @@ function StoreContextProvider({ children }) {
         params: { contractorName, contractorEmail, projectName },
         headers: authHeader(token),
       });
-      return response;
+      response = { success: true, ...response };
     } catch (error) {
-      console.log("Error fetching contractor/s", error);
+      response = { success: false, message: "Error fetching contractor/s" };
     }
+    return response;
   }
 
   async function getCrews({ crewName, crewEmail, projectName }) {
+    console.log("getCrews");
     try {
       const response = axios.get(`${baseUrl}/crews`, {
         params: { crewName, crewEmail, projectName },
         headers: authHeader(token),
       });
-      return response;
+      response = { success: true, ...response };
     } catch (error) {
-      console.log("Error fetching crew/s", error);
+      response = { success: false, message: "Error fetching crew/s" };
     }
+    console.log("from getCrews", response);
+    return response;
   }
 
   async function login(user) {
@@ -64,9 +69,9 @@ function StoreContextProvider({ children }) {
           ...user,
         })
       ).data;
-      console.log(response);
+      // console.log(response);
       if (response.success) {
-        console.log("...and here");
+        // console.log("...and here");
         const { firstName, lastName, email, role } = response.user;
         setFirstName(firstName);
         setLastName(lastName);
@@ -80,10 +85,10 @@ function StoreContextProvider({ children }) {
         localStorage.setItem("email", email);
         localStorage.setItem("role", role);
         response.success = true;
-        console.log("from axios");
-        console.log(response);
-        console.log(response.success);
-        console.log("/from axios");
+        // console.log("from axios");
+        // console.log(response);
+        // console.log(response.success);
+        // console.log("/from axios");
       }
     } catch (error) {
       response = {
@@ -92,7 +97,7 @@ function StoreContextProvider({ children }) {
         error,
       };
     }
-    console.log("before return from login");
+    // console.log("before return from login");
     return response;
   }
 

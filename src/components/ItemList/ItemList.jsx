@@ -1,21 +1,22 @@
-import checked from "../../assets/checked.png";
-import unChecked from "../../assets/unchecked.png";
-
 function ItemList({
   items,
   itemsListHeader,
   itemsFieldWidth,
   filterOptions,
   selectedItems,
+  onToggle,
+  itemsListSidebar,
 }) {
   return (
     <div className="item-list">
       <div className="item-list-container">
         <div className="item-list-header">
-          <img
+          <input
             className="checkbox"
-            src={selectedItems.all ? checked : unChecked}
+            type="checkbox"
+            checked={selectedItems.all}
             width-percentage={`${itemsFieldWidth[0]}%`}
+            onChange={() => onToggle()}
           />
           {itemsListHeader.map((header, index) => (
             <>
@@ -28,12 +29,16 @@ function ItemList({
         <div className="item-list-contents">
           {items.map((item, index) => (
             <div className="item-list-member">
-              <img
+              <input
                 className="checkbox"
-                src={selectedItems[index] ? checked : unChecked}
+                type="checkbox"
+                checked={item.checked}
                 width-percentage={`${itemsFieldWidth[0]}%`}
+                onChange={() => onToggle(index)}
               />
-              <span width-percentage={`${itemsFieldWidth[1]}%`}>{index}</span>
+              <span width-percentage={`${itemsFieldWidth[1]}%`}>
+                {index + 1}
+              </span>
               {Object.keys(item).map((field, fieldIndex) => (
                 <span width-percentage={`${itemsFieldWidth[fieldIndex + 2]}%`}>
                   {item[field]}
@@ -43,7 +48,7 @@ function ItemList({
           ))}
         </div>
       </div>
-      <div className="item-list-sidebar">{itemListSidebar}</div>
+      <div className="item-list-sidebar">{itemsListSidebar}</div>
     </div>
   );
 }

@@ -1,30 +1,28 @@
-import checked from "../../assets/checked.png";
-import unChecked from "../../assets/unchecked.png";
+import { camelCaseToSentence } from "../../utils/stringHelper";
 function FilterOptions({ filterOptions }) {
   return (
     <div className="filter-options-container">
       <h3 className="filter-options-header">{title}</h3>
+      <div className="filter-options-item">
+        <input
+          className="checkbox"
+          type="checkbox"
+          value="All"
+          checked={filterOptions.all}
+        />
+      </div>
+      <div className="filter-options-item">Filter by</div>
+
       {Object.keys(filterOptions).map((option) => (
         <>
           <div className="filter-options-item">
-            {option}{" "}
-            {typeof filterOptions[option] == "boolean" && (
-              <img
-                className="checkbox"
-                src={filterOptions[option] ? checked : unChecked}
-              />
-            )}
+            <input
+              className="checkbox"
+              type="checkbox"
+              value={camelCaseToSentence(option.name)}
+              checked={filterOptions[option]}
+            />
           </div>
-          {Array.isArray(filterOptions[option]) &&
-            Object.keys(filterOptions[option]).map((suboption) => (
-              <div className="filter-options-subitem">
-                {suboption}{" "}
-                <img
-                  className="checkbox"
-                  src={filterOptions[option][suboption] ? checked : unChecked}
-                />
-              </div>
-            ))}
         </>
       ))}
     </div>
