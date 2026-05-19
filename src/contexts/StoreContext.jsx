@@ -46,11 +46,23 @@ function StoreContextProvider({ children }) {
     return response;
   }
 
-  async function getCrews({ crewName, crewEmail, projectName }) {
+  async function getCrews({
+    crewName,
+    crewEmail,
+    contractorName,
+    contractorEmail,
+    projectName,
+  }) {
     console.log("getCrews");
     try {
       const response = axios.get(`${baseUrl}/crews`, {
-        params: { crewName, crewEmail, projectName },
+        params: {
+          crewName,
+          crewEmail,
+          contractorName,
+          contractorEmail,
+          projectName,
+        },
         headers: authHeader(token),
       });
       response = { success: true, ...response };
@@ -220,6 +232,8 @@ function StoreContextProvider({ children }) {
   }
 
   async function getCrews(params) {
+    return [];
+    let response;
     try {
       response = (
         await axios.get("/crews", { headers: authHeader(token), params })

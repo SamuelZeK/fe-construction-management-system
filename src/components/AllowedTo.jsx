@@ -4,7 +4,9 @@ import { Navigate } from "react-router-dom";
 
 function hasPermission(user, resource, data, action) {
   if (!user) return false;
-  const permission = ROLES[user.role][resource][action];
+  const role = ROLES[user.role];
+  if (!role[resource]) return false;
+  const permission = role[resource][action];
   if (permission == null) return false;
   if (typeof permission == "boolean") return permission;
   return data != null && permission(user, data);

@@ -1,23 +1,30 @@
-function ItemList({
-  items,
-  itemsListHeader,
-  itemsFieldWidth,
-  filterOptions,
-  selectedItems,
-  onToggle,
-  itemsListSidebar,
-}) {
+import Checked from "../../assets/fluent--checkbox-checked-16-regular.svg?react";
+import Unchecked from "../../assets/fluent--checkbox-unchecked-16-regular.svg?react";
+import "./ItemList.css";
+function ItemList({ items, itemsListHeader, itemsFieldWidth, onToggleItem }) {
   return (
     <div className="item-list">
+      Items
       <div className="item-list-container">
         <div className="item-list-header">
-          <input
+          {/* <input
             className="checkbox"
             type="checkbox"
-            checked={selectedItems.all}
+            checked={items.all}
             width-percentage={`${itemsFieldWidth[0]}%`}
-            onChange={() => onToggle()}
-          />
+            onChange={() => onToggleItem()}
+          /> */}
+          <span
+            width-percentage={`${itemsFieldWidth[0]}%`}
+            onClick={() => onToggleItem()}
+          >
+            {items.all ? (
+              <Checked className="checkbox" />
+            ) : (
+              <Unchecked className="checkbox" />
+            )}
+          </span>
+          <span width-percentage={`${itemsFieldWidth[1]}%`}></span>
           {itemsListHeader.map((header, index) => (
             <>
               <span width-percentage={`${itemsFieldWidth[index + 2]}%`}>
@@ -29,13 +36,23 @@ function ItemList({
         <div className="item-list-contents">
           {items.map((item, index) => (
             <div className="item-list-member">
-              <input
+              {/* <input
                 className="checkbox"
                 type="checkbox"
                 checked={item.checked}
                 width-percentage={`${itemsFieldWidth[0]}%`}
-                onChange={() => onToggle(index)}
-              />
+                onChange={() => onToggleItem(index)}
+              /> */}
+              <span
+                onClick={() => onToggleItem(index)}
+                width-percentage={`${itemsFieldWidth[0]}%`}
+              >
+                {item.checked ? (
+                  <Checked className="checkbox" />
+                ) : (
+                  <Unchecked className="checkbox" />
+                )}
+              </span>
               <span width-percentage={`${itemsFieldWidth[1]}%`}>
                 {index + 1}
               </span>
@@ -48,7 +65,6 @@ function ItemList({
           ))}
         </div>
       </div>
-      <div className="item-list-sidebar">{itemsListSidebar}</div>
     </div>
   );
 }

@@ -11,18 +11,23 @@ function useLoadData(dataName, options) {
     contractors: getContractors,
     admins: getAdmins,
   };
-  console.log("dataLoader", projectMap[dataName]);
-  const [data, setData] = useState(() => []);
-  const [response, setResponse] = useState(() => null);
+  console.log("dataLoader", projectMap[dataName].name);
+  const [data, setData] = useState([]);
+  const [response, setResponse] = useState(null);
   //   console.log("data just after usestate", data);
-  const [error, setError] = useState(() => "");
+  const [error, setError] = useState("");
   console.log("just before", [...Object.values(options)]);
   useEffect(() => {
     console.log("inside useeffect");
     let newData = projectMap[dataName](options);
     console.log("the new data", newData);
-    !newData.success ? setError(newData.message) : setData(newData.data);
-  }, [...Object.values(options)]);
+    if (newData.success) {
+      setData(newData.data);
+    } else {
+      setError(newData.message);
+      setData([]);
+    }
+  }, [JSON.stringify(options)]);
   console.log("error after useeffect", error);
   //   console.log("data from load", data);
 
