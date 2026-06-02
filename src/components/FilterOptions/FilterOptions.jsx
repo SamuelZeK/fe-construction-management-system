@@ -27,30 +27,33 @@ function FilterOptions({ filterOptions, onToggleFilterOption }) {
       </div>
 
       {Object.keys(filterOptions).map((filterCategory) => (
-        <div className="filter-options-item">
+        <div className="filter-options-item" key={toKebabCase(filterCategory)}>
           <div className="title">{filterCategory.toUpperCase()}</div>
           {Object.keys(filterOptions[filterCategory].values).map(
             (filterCategoryValue) => (
-              <>
-                <div
-                  className="filter-options-subitem clickable"
-                  onClick={() =>
-                    onToggleFilterOption(filterCategory, filterCategoryValue)
-                  }
-                >
-                  {camelCaseToSentence(
-                    filterOptions[filterCategory].values[filterCategoryValue]
-                      .name,
-                  )}
+              <div
+                className="filter-options-subitem clickable"
+                key={
+                  toKebabCase(filterCategory) +
+                  "-" +
+                  toKebabCase(filterCategoryValue.toString())
+                }
+                onClick={() =>
+                  onToggleFilterOption(filterCategory, filterCategoryValue)
+                }
+              >
+                {camelCaseToSentence(
+                  filterOptions[filterCategory].values[filterCategoryValue]
+                    .name,
+                )}
 
-                  {filterOptions[filterCategory].values[filterCategoryValue]
-                    .value ? (
-                    <Checked className="checkbox" />
-                  ) : (
-                    <Unchecked className="checkbox" />
-                  )}
-                </div>
-              </>
+                {filterOptions[filterCategory].values[filterCategoryValue]
+                  .value ? (
+                  <Checked className="checkbox" />
+                ) : (
+                  <Unchecked className="checkbox" />
+                )}
+              </div>
             ),
           )}
         </div>

@@ -1,7 +1,7 @@
 import { filterObjOf } from "../../utils/filterHelper.js";
 const CrewFilter = filterObjOf({
   "is active": {
-    check: (crew) => crew.active,
+    check: (crew) => (crew.active ? 1 : 0),
     values: {
       0: {
         name: "no",
@@ -14,7 +14,7 @@ const CrewFilter = filterObjOf({
     },
   },
   "projects working on": {
-    check: (crew) => crew.active,
+    check: (crew) => (crew.projects.length < 3 ? crew.projects.length : 3),
     values: {
       0: {
         name: "none",

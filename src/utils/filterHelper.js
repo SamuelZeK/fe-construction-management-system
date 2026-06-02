@@ -23,41 +23,63 @@ function selectedOf(array) {
   return array;
 }
 
-function selectedObjsOf(array) {
+function selectableObjsOf(array) {
   array = [...array];
-  console.log("array inside selectedObjsOf", array);
   function toggled(i) {
     if (i != undefined) {
+      console.log("turning a specific one on/off");
+      console.log("array before", JSON.stringify(this));
       this[i].checked = !this[i].checked;
+      console.log("array after", JSON.stringify(this));
     } else {
       if (this.all) {
-        this.forEach((v, i) => (this[i].checked = !this[i].checked));
+        console.log("turning them all off");
+        console.log("array before", JSON.stringify(this));
+        this.forEach((v, i) => (this[i].checked = false));
+        console.log("array after", JSON.stringify(this));
       } else {
+        console.log("turning them all on");
         this.forEach((v, i) => (this[i].checked = true));
       }
     }
-    return selectedObjsOf(this.slice());
+    return selectableObjsOf(this);
   }
+
+  array = array.map((obj) => {
+    if (obj.checked == undefined) obj.checked = true;
+    return obj;
+  });
+
+  Object.defineProperty(array, "any", {
+    enumerable: false,
+    get: function () {
+      return this.some((i) => i.checked);
+    },
+  });
 
   Object.defineProperty(array, "all", {
     enumerable: false,
     get: function () {
-      return this.every((i) => i);
+      return this.every((i) => i.checked);
     },
   });
 
   array.toggled = toggled;
 
-  let arr = array.map((obj) => {
-    obj.checked = true;
-    return obj;
-  });
-  console.log("arr selectedObjsOf", arr);
-  return arr;
+  return array;
 }
 
 function filterObjOf(object) {
-  object = JSON.parse(JSON.stringify(object));
+  function deepCopy(object) {
+    let newObj = {};
+    for (let objKey in object) {
+      newObj[objKey] = {};
+      newObj[objKey].check = object[objKey].check;
+      newObj[objKey].values = JSON.parse(JSON.stringify(object[objKey].values));
+    }
+    return newObj;
+  }
+  object = deepCopy(object);
 
   function setAll(value) {
     for (let filterCategory in this)
@@ -80,8 +102,6 @@ function filterObjOf(object) {
   Object.defineProperty(object, "all", {
     enumerable: false,
     get: function () {
-      // let oldObj = JSON.stringify(this["is active"]);
-      // let oldObj2 = JSON.stringify(this["projects working on"]);
       for (let filterCategory in this)
         for (let filterCategoryValue in this[filterCategory].values) {
           if (!this[filterCategory].values[filterCategoryValue].value) {
@@ -105,4 +125,4 @@ function filterObjOf(object) {
   return object;
 }
 
-export { filterObjOf, selectedObjsOf };
+export { filterObjOf, selectableObjsOf };

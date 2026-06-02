@@ -1,7 +1,7 @@
 import { filterObjOf } from "../../utils/filterHelper.js";
 const ContractorFilter = filterObjOf({
   "is active": {
-    check: (contractor) => contractor.active,
+    check: (contractor) => (contractor.active ? 1 : 0),
     values: {
       0: {
         name: "no",

@@ -1,7 +1,22 @@
 .crews {
+  width: 100vw;
+  position: relative;
   h2 {
     text-align: center;
     font-size: 3em;
     background-color: orange;
   }
+  .actions {
+    position: absolute;
+    right: 100px;
+
+    button {
+      font-size: 1.5em;
+      border-radius: 10px;
+      height: 50px;
+      margin: 10px;
+      cursor: pointer;
+    }
+  }
+  /* background-color: blueviolet; */
 }

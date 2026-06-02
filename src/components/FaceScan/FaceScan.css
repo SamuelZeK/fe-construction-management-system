@@ -1,0 +1,46 @@
+.face-scan {
+  width: 100vw;
+  height: 100vh;
+  z-index: 1000;
+
+  .face-scan-container {
+    width: 50%;
+    margin: 20px;
+
+    .messages {
+      display: flex;
+      color: var(--text);
+      height: 25%;
+      flex-direction: column;
+      * {
+        font-size: 2em;
+      }
+    }
+    .camera {
+      width: 100%;
+      aspect-ratio: 1/2;
+      video {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    button {
+      height: 75px;
+      display: flex;
+      /* gap: calc(attr(width)*) */
+      justify-content: space-between;
+      border: solid 3px var(--alternative-color);
+      border-radius: 3px;
+      span {
+        font-weight: 500px;
+        font-size: 1.5em;
+      }
+    }
+  }
+}
+
+@media (max-width: 1250px) {
+  .face-scan-container {
+    width: 100%;
+  }
+}

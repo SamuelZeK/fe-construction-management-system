@@ -11,67 +11,67 @@ function StoreContextProvider({ children }) {
   const [email, setEmail] = useState(localStorage.getItem("email"));
   const [role, setRole] = useState(localStorage.getItem("role"));
   const baseUrl = import.meta.env.VITE_BACKEND_API;
-  // console.log("baseUrl", baseUrl);
-  // console.log("axios.defaults", axios.defaults);
-  // console.log("axios.defaults.baseURL", axios.defaults.baseURL);
   const authHeader = (tok) => ({ Authorization: `Bearer ${tok}` });
 
-  async function getProjects({ contractorName, contractorEmail, projectName }) {
+  async function getProjects(params) {
+    console.log("getProjects called");
+    let response;
     try {
-      const response = axios.get(`${baseUrl}/projects`, {
-        parms: { contractorName, contractorEmail, projectName },
+      const rawResponse = await axios.get(`${baseUrl}/projects`, {
+        params,
         headers: authHeader(token),
       });
+      response = rawResponse.data;
       response = { success: true, ...response };
+      console.log("rawResponse", rawResponse);
     } catch (error) {
       response = { success: false, message: "Error fetching project/s" };
     }
     return response;
   }
 
-  async function getContractors({
-    contractorName,
-    contractorEmail,
-    projectName,
-  }) {
-    try {
-      const response = axios.get(`${baseUrl}/contractors`, {
-        params: { contractorName, contractorEmail, projectName },
-        headers: authHeader(token),
-      });
-      response = { success: true, ...response };
-    } catch (error) {
-      response = { success: false, message: "Error fetching contractor/s" };
-    }
-    return response;
-  }
+  // async function getContractors({
+  //   contractorName,
+  //   contractorEmail,
+  //   projectName,
+  // }) {
+  //   let response;
+  //   try {
+  //     const rawResponse = await axios.get(`${baseUrl}/contractors`, {
+  //       params: { contractorName, contractorEmail, projectName },
+  //       headers: authHeader(token),
+  //     });
+  //     response = { success: true, ...rawResponse };
+  //   } catch (error) {
+  //     response = { success: false, message: "Error fetching contractor/s" };
+  //   }
+  //   return response;
+  // }
 
-  async function getCrews({
-    crewName,
-    crewEmail,
-    contractorName,
-    contractorEmail,
-    projectName,
-  }) {
-    console.log("getCrews");
-    try {
-      const response = axios.get(`${baseUrl}/crews`, {
-        params: {
-          crewName,
-          crewEmail,
-          contractorName,
-          contractorEmail,
-          projectName,
-        },
-        headers: authHeader(token),
-      });
-      response = { success: true, ...response };
-    } catch (error) {
-      response = { success: false, message: "Error fetching crew/s" };
-    }
-    console.log("from getCrews", response);
-    return response;
-  }
+  // async function getCrews({
+  //   crewName,
+  //   crewEmail,
+  //   contractorName,
+  //   contractorEmail,
+  //   projectName,
+  // }) {
+  //   try {
+  //     const response = axios.get(`${baseUrl}/crews`, {
+  //       params: {
+  //         crewName,
+  //         crewEmail,
+  //         contractorName,
+  //         contractorEmail,
+  //         projectName,
+  //       },
+  //       headers: authHeader(token),
+  //     });
+  //     response = { success: true, ...response };
+  //   } catch (error) {
+  //     response = { success: false, message: "Error fetching crew/s" };
+  //   }
+  //   return response;
+  // }
 
   async function login(user) {
     let response;
@@ -81,9 +81,7 @@ function StoreContextProvider({ children }) {
           ...user,
         })
       ).data;
-      // console.log(response);
       if (response.success) {
-        // console.log("...and here");
         const { firstName, lastName, email, role } = response.user;
         setFirstName(firstName);
         setLastName(lastName);
@@ -97,10 +95,6 @@ function StoreContextProvider({ children }) {
         localStorage.setItem("email", email);
         localStorage.setItem("role", role);
         response.success = true;
-        // console.log("from axios");
-        // console.log(response);
-        // console.log(response.success);
-        // console.log("/from axios");
       }
     } catch (error) {
       response = {
@@ -109,7 +103,6 @@ function StoreContextProvider({ children }) {
         error,
       };
     }
-    // console.log("before return from login");
     return response;
   }
 
@@ -231,32 +224,58 @@ function StoreContextProvider({ children }) {
     return response;
   }
 
-  async function getCrews(params) {
-    return [];
+  async function getNewUsers() {
     let response;
     try {
-      response = (
-        await axios.get("/crews", { headers: authHeader(token), params })
-      ).data;
+      const rawResponse = await axios.get(`${baseUrl}/newUsers`, {
+        headers: authHeader(token),
+      });
+      response = { success: true, ...rawResponse.data };
+    } catch {
+      response = { success: false, message: "Network Error" };
+    }
+    return response;
+  }
+
+  async function getCrews(params) {
+    let response;
+    let rawResponse;
+    try {
+      rawResponse = await axios.get(`${baseUrl}/crews`, {
+        headers: authHeader(token),
+        params,
+      });
+      response = rawResponse.data;
     } catch {
       response = { success: false, message: "Network error" };
     }
+    return response;
   }
 
   async function getContractors(params) {
+    let response;
     try {
-      response = (
-        await axios.get("/contractors", { headers: authHeader(token), params })
-      ).data;
-    } catch {
+      let rawResponse = await axios.get(`${baseUrl}/contractors`, {
+        headers: authHeader(token),
+        params,
+      });
+      console.log("raw response", rawResponse);
+      response = rawResponse.data;
+    } catch (e) {
+      console.log(e);
       response = { success: false, message: "Network error" };
     }
+    console.log("contractors response", response);
+    return response;
   }
 
   async function getAdmins(params) {
     try {
       response = (
-        await axios.get("/admins", { headers: authHeader(token), params })
+        await axios.get(`${baseUrl}/admins`, {
+          headers: authHeader(token),
+          params,
+        })
       ).data;
     } catch {
       response = { success: false, message: "Network error" };

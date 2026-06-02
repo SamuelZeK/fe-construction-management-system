@@ -2,8 +2,8 @@
   margin: 0 auto;
   border-inline: 1px solid var(--border);
   /* max-height: 100svh; */
-  height: 1000px;
-  width: 900px;
+  height: 90%;
+  width: 700px;
   position: absolute;
   left: 50%;
   top: 50%;
@@ -22,7 +22,7 @@
     /* flex-grow: 2; */
     font-size: 4em;
     img {
-      width: 80px;
+      width: 10%;
     }
     font-weight: 500;
   }
@@ -40,7 +40,7 @@
   form {
     height: 60%;
     /* background-color: yellow; */
-    width: 90%;
+    width: 70%;
     max-width: 600px;
     left: 50%;
     top: 10%;
@@ -102,5 +102,11 @@
     width: 100%;
     font-size: 1.5em;
     /* background-color: blue; */
+  }
+}
+
+@media (max-device-width: 1250px) {
+  #login {
+    width: 90vw;
   }
 }

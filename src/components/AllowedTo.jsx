@@ -3,7 +3,8 @@ import ROLES from "../config/roles.js";
 import { Navigate } from "react-router-dom";
 
 function hasPermission(user, resource, data, action) {
-  if (!user) return false;
+  console.log("user is", user);
+  if (!user || !user.role) return false;
   const role = ROLES[user.role];
   if (!role[resource]) return false;
   const permission = role[resource][action];
@@ -12,16 +13,24 @@ function hasPermission(user, resource, data, action) {
   return data != null && permission(user, data);
 }
 
-function AllowedTo({ children, resource, data, action, no = false }) {
+function AllowedTo({
+  children,
+  resource,
+  data,
+  action,
+  no = false,
+  noAuth = false,
+}) {
   const user = useAuth();
   // console.log("from allowed to");
   // console.log(user);
+  let redirectDestination = user ? no : noAuth;
   return hasPermission(user, resource, data, action) ? (
     children
-  ) : typeof no == "string" ? (
-    <Navigate to={no} />
+  ) : typeof redirectDestination == "string" ? (
+    <Navigate to={redirectDestination} />
   ) : (
-    no
+    redirectDestination
   );
 }
 

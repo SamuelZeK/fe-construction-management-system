@@ -1,0 +1,11 @@
+.profile {
+  .profile-picture {
+    width: 40%;
+    height: 80%;
+    border-radius: 10px;
+  }
+  .info {
+    height: 80%;
+    width: 40%;
+  }
+}

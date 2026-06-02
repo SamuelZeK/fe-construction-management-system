@@ -1,9 +1,8 @@
-// import { useState, useEffect, useMemo } from "react";
 import useLoadData from "./useLoadData";
 
 function useCrews(options) {
-  //   console.log("is options undefined", options);
-  return useLoadData("crews", options);
+  const loadData = useLoadData("crews", options);
+  return loadData;
 }
 
 export default useCrews;

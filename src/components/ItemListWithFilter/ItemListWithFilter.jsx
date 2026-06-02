@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 function ItemListWithFilter({
   items,
   itemsListHeader,
+  itemFields,
   itemsFieldWidth,
   onToggleItem,
   filterOptions,
@@ -18,24 +19,39 @@ function ItemListWithFilter({
     if (windowSize.width >= 1250) {
       setShowButton(false);
     } else {
+      setShowButton(true);
     }
   }, [windowSize]);
   return (
     <div className="item-list-with-filter">
       {showButton ? (
-        <div className="slide-button">&gt;</div>
+        <div
+          className="open-drawer-button"
+          onClick={() => setShowButton(false)}
+        >
+          &gt;
+        </div>
       ) : (
         <div className="filter">
           <FilterOptions
             onToggleFilterOption={onToggleFilterOption}
             filterOptions={filterOptions}
           />
+          {windowSize.width < 1250 && (
+            <div
+              className="close-drawer-button"
+              onClick={() => setShowButton(true)}
+            >
+              &lt;
+            </div>
+          )}
         </div>
       )}
       <div className="item-list">
         <ItemList
           items={items}
           itemsListHeader={itemsListHeader}
+          itemFields={itemFields}
           itemsFieldWidth={itemsFieldWidth}
           filterOptions={filterOptions}
           onToggleItem={onToggleItem}
