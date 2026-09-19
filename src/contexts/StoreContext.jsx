@@ -97,6 +97,7 @@ function StoreContextProvider({ children }) {
         response.success = true;
       }
     } catch (error) {
+      console.log(response);
       response = {
         success: false,
         message: "Network error",

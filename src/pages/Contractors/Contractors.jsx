@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ItemList from "../../components/ItemList/ItemList.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import useLoadData from "../../hooks/useLoadData.js";
@@ -10,8 +10,11 @@ import Header from "../../components/Header/Header.jsx";
 import ItemListWithFilter from "../../components/ItemListWithFilter/ItemListWithFilter.jsx";
 import "./Contractors.css";
 import useSelectable from "../../hooks/useSelectable.js";
+import useStoreContext from "../../hooks/useStoreContext.js";
 
 function Contractors(options = {}) {
+  const { getContractors } = useStoreContext();
+
   const user = useAuth();
   const [contractors, error] = useLoadData("contractors", options);
   const [filterOptions, setFilterOptions] = useState(initialFilterOptions);
@@ -28,6 +31,13 @@ function Contractors(options = {}) {
     "Projects",
     "Active",
   ];
+  const contractorFields = [
+    "firstName",
+    "lastName",
+    "email",
+    "projects",
+    "active",
+  ];
   const itemsFieldWidth = [3, 3, 20, 20, 30, 11, 10];
 
   const onToggleContractors = (index) => {
@@ -43,6 +53,14 @@ function Contractors(options = {}) {
     );
   };
 
+  useEffect(() => {
+    const func = async () => {
+      console.log("here are the contractors", await getContractors());
+      return () => {};
+    };
+    func();
+  });
+
   return (
     <>
       <Header />
@@ -55,6 +73,7 @@ function Contractors(options = {}) {
         </div>
         <ItemListWithFilter
           items={selectableContractors}
+          itemFields={contractorFields}
           itemsFieldWidth={itemsFieldWidth}
           itemsListHeader={itemsListHeader}
           onToggleItem={onToggleContractors}

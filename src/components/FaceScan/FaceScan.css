@@ -2,15 +2,24 @@
   width: 100vw;
   height: 100vh;
   z-index: 1000;
+  background-color: aqua;
+  padding: 10px;
 
   .face-scan-container {
-    width: 50%;
-    margin: 20px;
-
+    /* margin-top: 10px; */
+    width: min(50%, 1000px);
+    height: auto;
+    /* margin: 20px; */
+    background-color: cornflowerblue;
+    position: relative;
+    left: 50vw;
+    transform: translateX(-50%);
+    padding-bottom: 10px;
     .messages {
       display: flex;
       color: var(--text);
       height: 25%;
+      position: absolute;
       flex-direction: column;
       * {
         font-size: 2em;
@@ -18,6 +27,7 @@
     }
     .camera {
       width: 100%;
+      height: 700px;
       aspect-ratio: 1/2;
       video {
         width: 100%;
@@ -25,16 +35,63 @@
       }
     }
     button {
+      cursor: pointer;
+    }
+    button:first-of-type {
       height: 75px;
-      display: flex;
+      width: min(50%, 300px);
+      padding-inline: 20px;
+      left: 50%;
+      position: relative;
+      transform: translate(-50%);
+      display: inline-flex;
       /* gap: calc(attr(width)*) */
-      justify-content: space-between;
+      justify-content: center;
+      align-items: center;
       border: solid 3px var(--alternative-color);
-      border-radius: 3px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
       span {
         font-weight: 500px;
-        font-size: 1.5em;
+        font-size: 2em;
+        margin-inline: auto;
+        /* background-color: orange; */
+        /* vertical-align: center; */
       }
+      span:first-child {
+        font-weight: 500px;
+        font-size: 2.5em;
+        /* margin-inline: auto; */
+        /* vertical-align: center; */
+      }
+    }
+
+    a.download-image {
+      height: 75px;
+      width: 150px;
+      border: solid 3px var(--alternative-color);
+      border-radius: 10px;
+      font-size: 2em;
+      right: 20px;
+      position: absolute;
+      background-color: darkmagenta;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      /* display: inline-block; */
+    }
+
+    button:nth-of-type(2) {
+      height: 75px;
+      width: 150px;
+      border: solid 3px var(--alternative-color);
+      border-radius: 10px;
+      font-size: 1.5em;
+      left: 20px;
+      position: absolute;
+      /* display: inline-block; */
     }
   }
 }

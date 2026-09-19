@@ -14,4 +14,4 @@ function useWindowSize() {
   return windowSize;
 }
 
-export { useWindowSize };
+export default useWindowSize;

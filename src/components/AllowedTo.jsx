@@ -2,9 +2,12 @@ import useAuth from "../hooks/useAuth.js";
 import ROLES from "../config/roles.js";
 import { Navigate } from "react-router-dom";
 
-function hasPermission(user, resource, data, action) {
+export function hasPermission(resource, action, data, user) {
   console.log("user is", user);
-  if (!user || !user.role) return false;
+  if (resource == null || action == null) return true;
+  if (user == undefined) user = useAuth();
+  console.log(user);
+  if (!user.isLoggedIn) return false;
   const role = ROLES[user.role];
   if (!role[resource]) return false;
   const permission = role[resource][action];
@@ -13,24 +16,13 @@ function hasPermission(user, resource, data, action) {
   return data != null && permission(user, data);
 }
 
-function AllowedTo({
-  children,
-  resource,
-  data,
-  action,
-  no = false,
-  noAuth = false,
-}) {
-  const user = useAuth();
-  // console.log("from allowed to");
-  // console.log(user);
-  let redirectDestination = user ? no : noAuth;
-  return hasPermission(user, resource, data, action) ? (
+function AllowedTo({ children, resource, data, action, no = false }) {
+  return hasPermission(resource, action, data) ? (
     children
-  ) : typeof redirectDestination == "string" ? (
-    <Navigate to={redirectDestination} />
+  ) : no ? (
+    <Navigate to={no} />
   ) : (
-    redirectDestination
+    false
   );
 }
 

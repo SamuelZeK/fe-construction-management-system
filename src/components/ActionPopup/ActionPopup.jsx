@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./ActionPopup.css";
 import useLoadData from "../../hooks/useLoadData";
 import useCrews from "../../hooks/useCrews";
-import { Dropdown, Option } from "../Dropdown/Dropdown";
+import Dropdown from "../Dropdown/Dropdown";
 
 function ActionPopup({
   items,
@@ -29,9 +29,9 @@ function ActionPopup({
         </>
       </div>
       <Dropdown>
-        <Option>Hello</Option>
-        <Option>Hi</Option>
-        <Option>Howdie</Option>
+        <span>Hello</span>
+        <span>Hi</span>
+        <span>Howdie</span>
       </Dropdown>
       {/* <div className="argument-containers">
         {!showArguments || arguments.length == 1 ? (

@@ -1,0 +1,51 @@
+.colors {
+  display: flex;
+  height: 200px;
+  width: 800px;
+  background-color: green;
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%);
+  div {
+    width: 12.5%;
+  }
+  div:nth-child(1) {
+    background-color: var(--text);
+  }
+  div:nth-child(2) {
+    background-color: var(--text-secondary);
+  }
+  div:nth-child(3) {
+    background-color: var(--hover);
+  }
+  div:nth-child(4) {
+    background-color: var(--bg);
+  }
+  div:nth-child(5) {
+    background-color: var(--accent);
+  }
+  div:nth-child(6) {
+    background-color: var(--accent-bg);
+  }
+  div:nth-child(7) {
+    background-color: var(--accent-secondary);
+  }
+  div:nth-child(8) {
+    background-color: var(--accent-secondary-bg);
+  }
+}
+
+.colors:last-child {
+  top: 50%;
+  div {
+    --text: #e5d5cc;
+    --text-secondary: #d0c0b9;
+    --hover: #372e2b;
+    --bg: #1d1613;
+    --accent: #512900;
+    --accent-bg: #f4c407;
+    --accent-secondary: #27201c;
+    --accent-secondary-bg: #504740;
+  }
+}

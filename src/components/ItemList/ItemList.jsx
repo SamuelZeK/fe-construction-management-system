@@ -1,5 +1,5 @@
-import Checked from "../../assets/fluent--checkbox-checked-16-regular.svg?react";
-import Unchecked from "../../assets/fluent--checkbox-unchecked-16-regular.svg?react";
+import Checked from "../../assets/checked.svg?react";
+import Unchecked from "../../assets/unchecked.svg?react";
 import "./ItemList.css";
 import { toTitleCase } from "../../utils/stringHelper";
 function ItemList({

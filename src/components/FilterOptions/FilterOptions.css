@@ -51,16 +51,19 @@
   .clickable {
     .checkbox {
       height: 40px;
-      stroke: currentColor;
+      width: 40px;
       position: absolute;
       right: 20px;
+      color: var(--hover);
+      stroke: currentColor;
+      color: red;
     }
   }
   .clickable:hover {
     background-color: var(--hover);
     color: var(--alternative-color);
     .checkbox {
-      stroke: var(--alternative-color);
+      color: var(--alternative-color);
     }
   }
 }

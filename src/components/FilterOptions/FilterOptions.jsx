@@ -1,9 +1,8 @@
 import { camelCaseToSentence, toKebabCase } from "../../utils/stringHelper";
 import "./FilterOptions.css";
-import checked from "../../assets/fluent--checkbox-checked-16-regular.svg";
-import unchecked from "../../assets/fluent--checkbox-unchecked-16-regular.svg";
-import Checked from "../../assets/fluent--checkbox-checked-16-regular.svg?react";
-import Unchecked from "../../assets/fluent--checkbox-unchecked-16-regular.svg?react";
+import Unchecked from "../../assets/unchecked.svg?react";
+import Checked from "../../assets/checked.svg?react";
+
 function FilterOptions({ filterOptions, onToggleFilterOption }) {
   return (
     <div className="filter-options-container">

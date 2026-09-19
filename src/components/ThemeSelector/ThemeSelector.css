@@ -1,0 +1,36 @@
+.theme-selector {
+  background-color: var(--accent);
+  cursor: pointer;
+  border: solid 2px red;
+  .current-theme {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--bg);
+    color: var(--text);
+    position: relative;
+    right: 100px;
+    .icon {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      right: 0;
+      color: inherit;
+    }
+  }
+  .current-theme:hover {
+    background-color: var(--hover);
+  }
+  .dropdown-items {
+    right: 0;
+    .dropdown-item {
+      display: flex;
+    }
+    .dropdown-item:hover {
+    }
+  }
+}
+
+.theme-selector:hover {
+  background-color: var(--accent);
+}

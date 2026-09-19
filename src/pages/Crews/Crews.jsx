@@ -75,7 +75,7 @@ function Crews(options = {}) {
     <>
       <Header />
       <div className="crews">
-        <h2>Cr ews{true && <div>hi</div>}</h2>
+        <h2>Crews</h2>
         <div className="actions">
           {selectableCrews &&
             selectableCrews.length > 0 &&

@@ -1,0 +1,18 @@
+nav {
+  .dropdown-wrapper:hover {
+    .dropdown-menu {
+      color: var(--accent);
+      background: var(--accent-bg);
+      .dropdown-arrow {
+        color: var(--accent);
+      }
+    }
+    .dropdown-menu:hover {
+      color: var(--accent);
+      background: var(--accent-bg);
+      .dropdown-arrow {
+        color: inherit;
+      }
+    }
+  }
+}

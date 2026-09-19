@@ -4,17 +4,21 @@ import { Link, Outlet } from "react-router-dom";
 import AllowedTo from "../AllowedTo.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import { toTitleCase } from "../../utils/stringHelper.js";
-import { useWindowSize } from "../../hooks/useWindowSize.js";
+import useWindowSize from "../../hooks/useWindowSize.js";
+import ThemeSelector from "../ThemeSelector/ThemeSelector.jsx";
 import "./Header.css";
+import NavLinks from "../NavLinks/NavLinks.jsx";
 
 const Header = () => {
   const windowSize = useWindowSize();
   const [showHamburgerItems, setShowHamburgerItems] = useState(false);
   const user = useAuth();
+  // const theme = useTheme();
 
   useEffect(() => {
     if (windowSize.width >= 1024) setShowHamburgerItems(false);
   }, [windowSize]);
+
   return windowSize.width >= 1250 || !showHamburgerItems ? (
     <header>
       <div className="logo">
@@ -29,26 +33,20 @@ const Header = () => {
       <nav>
         {windowSize.width >= 1250 ? (
           <>
-            <AllowedTo resource="crews" action="view">
-              <Link to="/crews">
-                <span>Crews</span>
-              </Link>
-            </AllowedTo>
-            <AllowedTo resource="contractors" action="view">
-              <Link to="/contractors">
-                <span>Contractors</span>
-              </Link>
-            </AllowedTo>
-            <AllowedTo resource="projects" action="view">
-              <Link to="/projects">
-                <span>Projects</span>
-              </Link>
-            </AllowedTo>
-            <AllowedTo resource="admins" action="view">
-              <Link to="/admins">
-                <span>Admins</span>
-              </Link>
-            </AllowedTo>
+            {/* "Hi"{" "} */}
+            {useLinks([
+              { path: "/photo", label: "Photo" },
+              { path: "/deliveryRoutes", label: "Delivery Routes" },
+              {
+                label: "Users",
+                sublinks: [
+                  { path: "/crews", label: "Crews" },
+                  { path: "/contractors", label: "Contractors" },
+                  { path: "/admins", label: "Admins" },
+                ],
+              },
+              { path: "/projects", label: "Projects" },
+            ])}
           </>
         ) : (
           <div
@@ -61,6 +59,7 @@ const Header = () => {
           </div>
         )}
       </nav>
+      <ThemeSelector />
     </header>
   ) : (
     <div className="hamburger-drawer">

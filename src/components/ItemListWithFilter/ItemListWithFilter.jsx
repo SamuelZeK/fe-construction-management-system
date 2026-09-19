@@ -1,7 +1,7 @@
 import ItemList from "../ItemList/ItemList.jsx";
 import FilterOptions from "../FilterOptions/FilterOptions.jsx";
 import "./ItemListWithFilter.css";
-import { useWindowSize } from "../../hooks/useWindowSize.js";
+import useWindowSize from "../../hooks/useWindowSize.js";
 import { useState, useEffect } from "react";
 
 function ItemListWithFilter({
