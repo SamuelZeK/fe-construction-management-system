@@ -2,28 +2,31 @@
   width: 100%;
   height: 100%;
   flex-grow: 3;
-  /* background-color: green; */
-  border-radius: 20px;
+  border-radius: 5px;
+  overflow: hidden;
+  /* background-color: var(--accent-secondary);
+  * {
+    background-color: inherit;
+  } */
   .item-list-header {
-    /* position: sticky; */
-    /* background-color: aqua; */
-    border-bottom: solid 2px var(--alternative-color);
-    span {
-      font-size: 2.5em;
+    position: relative;
+    border-bottom: solid 0.1px var(--accent-bg);
+    > * {
+      font-size: 1.1em;
+      text-overflow: ellipsis;
+      overflow: hidden;
       display: inline-flex;
       flex-direction: column;
       justify-content: center;
       text-align: left;
       align-items: start;
-      height: 50px;
       width: attr(width-percentage type(<percentage>));
-      /* width: 20%; */
       text-align: center;
-      /* border: solid 2px black; */
     }
-    * {
-      height: 100%;
-      /* background-color: green; */
+    > *:not(:first-child) {
+      height: 50px;
+    }
+    svg {
     }
   }
   .item-list-contents {
@@ -34,50 +37,42 @@
     gap: 0;
     flex-shrink: 0;
     .item-list-member {
-      border-bottom: solid 2px var(--alternative-color);
-      span {
+      border-bottom: solid 0.1px var(--accent-bg);
+      margin: 0;
+      position: relative;
+      * {
         display: inline-flex;
         flex-direction: column;
         justify-content: center;
-        /* align-items: center; */
+        text-overflow: ellipsis;
+        overflow: hidden;
         width: attr(width-percentage);
-        font-size: 2em;
+        font-size: 1em;
         font-weight: 300;
         width: attr(width-percentage type(<percentage>));
-        /* border: solid 2px var(--alternative-color); */
+      }
+      svg:first-child {
+        height: 90%;
+        position: relative;
       }
       span:nth-child(2) {
         align-items: center;
       }
-      /* .checkbox {
-        position: absolute;
-        right: 20px;
-        top: 20px;
-      } */
+    }
+    span:nth-of-type(4) {
+      /* background-color: aqua; */
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      min-width: 0;
+    }
+    span:nth-of-type(5) {
+      align-items: center;
     }
   }
   .checkbox {
-    height: 100%;
     stroke: currentColor;
-    bottom: 0;
-    /* position: absolute; */
-    /* right: 20px; */
-  }
-}
-
-@media (max-width: 1250px) {
-  .item-list-container {
-    .item-list-header {
-      span {
-        font-size: 1.8em;
-      }
-    }
-    .item-list-contents {
-      .item-list-member {
-        span {
-          font-size: 1.5em;
-        }
-      }
-    }
+    aspect-ratio: 1/1;
+    cursor: pointer;
   }
 }

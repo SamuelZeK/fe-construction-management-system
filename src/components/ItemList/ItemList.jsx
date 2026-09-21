@@ -11,19 +11,21 @@ function ItemList({
 }) {
   return (
     <div className="item-list">
-      Items
       <div className="item-list-container">
         <div className="item-list-header">
-          <span
-            width-percentage={`${itemsFieldWidth[0]}%`}
-            onClick={() => onToggleItem()}
-          >
-            {items.all ? (
-              <Checked className="checkbox" />
-            ) : (
-              <Unchecked className="checkbox" />
-            )}
-          </span>
+          {items.all ? (
+            <Checked
+              className="checkbox"
+              width-percentage={`${itemsFieldWidth[0]}%`}
+              onClick={() => onToggleItem()}
+            />
+          ) : (
+            <Unchecked
+              className="checkbox"
+              width-percentage={`${itemsFieldWidth[0]}%`}
+              onClick={() => onToggleItem()}
+            />
+          )}
           <span width-percentage={`${itemsFieldWidth[1]}%`}></span>
           {itemsListHeader.map((header, index) => (
             <>
@@ -36,16 +38,19 @@ function ItemList({
         <div className="item-list-contents">
           {items.map((item, index) => (
             <div className="item-list-member">
-              <span
-                onClick={() => onToggleItem(index)}
-                width-percentage={`${itemsFieldWidth[0]}%`}
-              >
-                {item.checked ? (
-                  <Checked className="checkbox" />
-                ) : (
-                  <Unchecked className="checkbox" />
-                )}
-              </span>
+              {item.checked ? (
+                <Checked
+                  className="checkbox"
+                  width-percentage={`${itemsFieldWidth[0]}%`}
+                  onClick={() => onToggleItem(index)}
+                />
+              ) : (
+                <Unchecked
+                  className="checkbox"
+                  width-percentage={`${itemsFieldWidth[0]}%`}
+                  onClick={() => onToggleItem(index)}
+                />
+              )}
               <span width-percentage={`${itemsFieldWidth[1]}%`}>
                 {index + 1}
               </span>

@@ -1,5 +1,6 @@
 import ItemList from "../ItemList/ItemList.jsx";
 import FilterOptions from "../FilterOptions/FilterOptions.jsx";
+import AppShell from "../AppShell/AppShell.jsx";
 import "./ItemListWithFilter.css";
 import useWindowSize from "../../hooks/useWindowSize.js";
 import { useState, useEffect } from "react";
@@ -13,6 +14,26 @@ function ItemListWithFilter({
   filterOptions,
   onToggleFilterOption,
 }) {
+  // return (
+  //   <AppShell
+  //     sidebar={
+  //       <FilterOptions
+  //         onToggleFilterOption={onToggleFilterOption}
+  //         filterOptions={filterOptions}
+  //       />
+  //     }
+  //     mainContent={
+  //       <ItemList
+  //         items={items}
+  //         itemsListHeader={itemsListHeader}
+  //         itemFields={itemFields}
+  //         itemsFieldWidth={itemsFieldWidth}
+  //         filterOptions={filterOptions}
+  //         onToggleItem={onToggleItem}
+  //       />
+  //     }
+  //   />
+  // );
   const windowSize = useWindowSize();
   const [showButton, setShowButton] = useState(false);
   useEffect(() => {

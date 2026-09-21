@@ -3,14 +3,16 @@ a {
   color: var(--text);
 }
 header {
-  width: 100%;
+  width: 100vw;
   height: 12vh;
-  min-height: 60px;
+  /* min-height: 60px; */
   position: sticky;
   top: 0;
-  box-sizing: content-box;
-  border-bottom: solid 2px var(--border);
+  left: 0;
+  box-sizing: border-box;
+  border-bottom: solid 2px var(--accent-bg);
   z-index: 1000;
+  background-color: var(--accent-secondary);
 
   .logo {
     display: inline-flex;
@@ -20,6 +22,10 @@ header {
     left: 10px;
     top: 5%;
     align-items: center;
+    background-color: inherit;
+    * {
+      background-color: inherit;
+    }
 
     a {
       height: 100%;
@@ -52,12 +58,18 @@ header {
     height: 75%;
     position: absolute;
     top: 13%;
-    left: 350px;
+    left: 310px;
     gap: 4px;
     display: inline-flex;
     justify-content: space-evenly;
     align-items: center;
     flex-direction: row;
+    margin-right: 30px;
+    margin-left: 40px;
+    background-color: inherit;
+    * {
+      background-color: inherit;
+    }
     span {
       display: flex;
       align-items: center;
@@ -72,6 +84,16 @@ header {
         text-align: center;
       }
     }
+    > span {
+      > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        /* text-align: center; */
+      }
+    }
     span:hover {
       background-color: var(--accent-bg);
       color: var(--accent);
@@ -80,95 +102,97 @@ header {
         color: inherit;
       }
     }
+    .close-column-nav-link {
+      font-size: 1.5em;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  }
+  nav.hide {
+    * {
+      display: none;
+    }
+  }
+  nav.column {
+    width: 100%;
+    height: 88vh;
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    /* top: 0; */
+    padding: 0;
+    margin: 0;
+    /* overflow: scroll; */
+    > * {
+      height: 10%;
+      width: 100%;
+    }
+  }
+
+  .action-buttons {
+    height: 100%;
+    min-width: 20%;
+    position: absolute;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: inherit;
+    * {
+      background-color: inherit;
+    }
 
     .hamburger {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      aspect-ratio: 1.25 /1;
+      aspect-ratio: 1.5 /1;
       height: 50%;
       cursor: pointer;
       span {
-        border: solid 5px var(--border);
+        background-color: var(--text);
         display: block;
+        height: 20%;
       }
     }
-  }
 
-  .theme-selector {
-    position: absolute;
-    right: 4vh;
+    .sign-out {
+      color: var(--text-secondary);
+      /* position: absolute; */
+      /* right: 6%; */
+      /* background-color: var(--accent); */
+      width: 7%;
+      height: 50%;
+      border-radius: 20px;
+      border: solid 1px var(--text);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      font-size: 0.8em;
+      /* background-color: var(--accent); */
+      cursor: pointer;
+      margin-right: 20px;
+      min-width: 80px;
+    }
+    .sign-out:hover {
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent-bg);
+    }
+
+    .theme-selector {
+      /* position: absolute; */
+      /* right: 1%; */
+      /* top: 50%;
+    transform: translateY(-50%); */
+    }
   }
 
   a {
     text-decoration: none;
-  }
-}
-
-@media (max-width: 1250px) {
-  /* header {
-    nav {
-      > a {
-        display: none;
-      }
-      .hamburger {
-        display: flex;
-      }
-    }
-  } */
-  .hamburger-drawer {
-    width: 100vw;
-    height: 100vh;
-    max-width: 100%;
-    position: static;
-    left: 0;
-    top: 0;
-    /* background-color: black; */
-    z-index: 1;
-    overflow: hidden;
-    /* padding: 10px; */
-
-    .hamburger-header {
-      /* display: flex; */
-      font-size: 3.4em;
-      color: var(--border);
-      /* justify-content: space-between; */
-      img {
-        height: 100px;
-      }
-      .close-hamburger {
-        cursor: pointer;
-        font-size: 2.6em;
-        color: var(--border);
-        font-weight: 500;
-        position: absolute;
-        top: 40px;
-        right: 40px;
-      }
-
-      height: 125px;
-      font-size: 3em;
-      font-weight: 400;
-      padding-bottom: 50px;
-      border-bottom: solid 2px var(--border);
-    }
-    .hamburger-items {
-      /* display: flex;
-      flex-direction: column; */
-      a {
-        height: 100px;
-        display: flex;
-        /* flex-direction:column; */
-        align-items: center;
-      }
-      a:hover {
-        /* height: 100px; */
-        background-color: var(--hover);
-        color: rgb(38, 39, 40);
-      }
-      span {
-        font-size: 2em;
-      }
-    }
   }
 }

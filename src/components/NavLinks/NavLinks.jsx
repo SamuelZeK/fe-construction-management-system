@@ -4,7 +4,7 @@ import LINKS from "../../config/links";
 import Dropdown from "../Dropdown/Dropdown";
 import "./NavLinks.css";
 
-function NavLInksLinks(links) {
+function NavLinks({ links, withWrapper, withArrow }) {
   const permittedLinks = links
     .filter((link) =>
       link.path
@@ -40,15 +40,15 @@ function NavLInksLinks(links) {
             dropdownShowEvent="mouseenter"
             dropdownHideEvent="mouseleave"
             menuElement={link.label}
-            withArrow={true}
-            withWrapper={true}
+            withArrow={withArrow}
+            withWrapper={withWrapper}
           >
             {link.sublinks.map((sublink) => {
               console.log(sublink);
               return (
-                <Link to={sublink.path}>
-                  <span className="dropdown-item">{sublink.label}</span>
-                </Link>
+                <span className="dropdown-item">
+                  <Link to={sublink.path}>{sublink.label}</Link>
+                </span>
               );
             })}
           </Dropdown>

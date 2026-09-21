@@ -9,6 +9,7 @@ import Map3 from "./pages/Map3.jsx";
 import AllowedTo from "./components/AllowedTo.jsx";
 import Crews from "./pages/Crews/Crews.jsx";
 import Contractors from "./pages/Contractors/Contractors.jsx";
+import Admins from "./pages/Admins/Admins.jsx";
 import Photo from "./pages/Photo/Photo.jsx";
 import DeliveryRoutes from "./pages/DeliveryRoutes/DeliveryRoutes.jsx";
 import useRoutesWithPermissions from "./hooks/useRoutesWithPermissions.jsx";
@@ -52,6 +53,11 @@ const App = () => {
     {
       path: "/contractors",
       element: <Contractors />,
+      no: "/",
+    },
+    {
+      path: "/admins",
+      element: <Admins />,
       no: "/",
     },
   ]);

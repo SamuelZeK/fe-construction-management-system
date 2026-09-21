@@ -107,6 +107,19 @@ function StoreContextProvider({ children }) {
     return response;
   }
 
+  function signOut() {
+    setFirstName(null);
+    setLastName(null);
+    setEmail(null);
+    setRole(null);
+    setToken(null);
+    localStorage.removeItem("firstName");
+    localStorage.removeItem("lastName");
+    localStorage.removeItem("role");
+    localStorage.removeItem("email");
+    localStorage.removeItem("token");
+  }
+
   async function sendVerification(user) {
     let response;
     try {
@@ -293,6 +306,7 @@ function StoreContextProvider({ children }) {
     activateUser,
     createPassword,
     login,
+    signOut,
     sendVerification,
     getContractors,
     getCrews,

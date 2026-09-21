@@ -1,6 +1,6 @@
 function selectedOf(array) {
   function toggled(i) {
-    if (i) {
+    if (i != null) {
       this[i] = !this[i];
     } else {
       this.forEach((v, i) => (this[i] = !this[i]));

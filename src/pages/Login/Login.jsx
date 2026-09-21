@@ -83,8 +83,8 @@ function Login() {
             // onChange={onChange}
           />
         </div>
-        <div className="error">{error && error}</div>
       </form>
+      <div className="error">{error && error}</div>
     </div>
   );
 }

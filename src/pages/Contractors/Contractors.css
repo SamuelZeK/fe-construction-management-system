@@ -1,9 +1,5 @@
 .contractors {
-  h2 {
-    text-align: center;
-    font-size: 3em;
-    background-color: orange;
+  .action-menus {
+    /* . */
   }
-  width: 100vw;
-  /* background-color: blueviolet; */
 }

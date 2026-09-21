@@ -4,6 +4,7 @@ import Unchecked from "../../assets/unchecked.svg?react";
 import Checked from "../../assets/checked.svg?react";
 
 function FilterOptions({ filterOptions, onToggleFilterOption }) {
+  console.log("hi from filter options");
   return (
     <div className="filter-options-container">
       <h3 className="filter-options-header">Filter by</h3>

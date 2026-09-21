@@ -1,4 +1,11 @@
-import { Children, useState, useEffect, useRef, useCallback } from "react";
+import {
+  Children,
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  forwardRef,
+} from "react";
 import DropdownArrow from "../../assets/dropdown-arrow.svg?react";
 import "./Dropdown.css";
 import useClickOutside from "../../hooks/useClickOutside";
@@ -11,49 +18,57 @@ function useAddEventListeners(
   hideDropdown,
   toggleDropdown,
   condition,
+  capture,
 ) {
   return useEffect(() => {
     condition = condition == null ? true : condition;
     const element = ref.current;
+    console.log("ref", ref, dropdownShowEvent, dropdownHideEvent);
     console.log("element useadd", element, ref);
     if (!element || !condition) return;
     if (dropdownShowEvent == dropdownHideEvent) {
-      element.addEventListener(dropdownShowEvent, toggleDropdown);
+      element.addEventListener(dropdownShowEvent, toggleDropdown, capture);
       return () =>
-        element.removeEventListener(dropdownShowEvent, toggleDropdown);
+        element.removeEventListener(dropdownShowEvent, toggleDropdown, capture);
     } else {
-      element.addEventListener(dropdownShowEvent, showDropdown);
-      element.addEventListener(dropdownHideEvent, hideDropdown);
+      element.addEventListener(dropdownShowEvent, showDropdown, capture);
+      element.addEventListener(dropdownHideEvent, hideDropdown, capture);
       return () => {
-        element.removeEventListener(dropdownShowEvent, showDropdown);
-        element.removeEventListener(dropdownHideEvent, hideDropdown);
+        element.removeEventListener(dropdownShowEvent, showDropdown, capture);
+        element.removeEventListener(dropdownHideEvent, hideDropdown, capture);
       };
     }
-  }, []);
+  });
 }
 
-function DropdownWrapper({
-  children,
-  hidden,
-  autoWidth,
-  useAddEventListenersWithArguments,
-  hideDropdown,
-  hideOnUnfocus,
-  className,
-}) {
-  const dropdownWrapperRef = useRef();
-  useClickOutside(dropdownWrapperRef, () => {
-    if (hideOnUnfocus) hideDropdown();
-  });
-  useAddEventListenersWithArguments(dropdownWrapperRef);
-  console.log("dropdownWrapperRef", dropdownWrapperRef);
+//
+
+//
+
+const DropdownWrapper = forwardRef(function (
+  {
+    children,
+    hidden,
+    autoWidth,
+    useAddEventListenersWithArguments,
+    hideDropdown,
+    hideOnUnfocus,
+    className,
+  },
+  ref,
+) {
+  // useClickOutside(ref, () => {
+  //   if (hideOnUnfocus) hideDropdown();
+  // });
+  // useAddEventListenersWithArguments(ref);
+  console.log("dropdownWrapperRef", ref);
 
   return (
-    <span ref={dropdownWrapperRef} className={`dropdown-wrapper ${className}`}>
+    <span ref={ref} className={`dropdown-wrapper ${className}`}>
       {children}
     </span>
   );
-}
+});
 
 //
 
@@ -70,16 +85,19 @@ function Dropdown({
   hideOnUnfocus,
   className,
   menuElement,
+  capture,
   children,
 }) {
   const [hidden, setHidden] = useState(true);
   hideOnUnfocus = hideOnUnfocus == null ? true : hideOnUnfocus;
+  capture = !!capture;
   const dropdownMenuRef = useRef();
+  const dropdownWrapperRef = useRef();
 
   const dropdownMenu = (
     <span
       ref={dropdownMenuRef}
-      className={`dropdown-menu ${!withWrapper ? className : ""} ${!withArrow ? "dropdown-arrow" : ""}`}
+      className={`dropdown-menu ${!withWrapper ? className : ""}`}
     >
       {menuElement}
       {withArrow ? <DropdownArrow className="dropdown-arrow" /> : false}
@@ -97,45 +115,53 @@ function Dropdown({
 
   const showDropdown = useCallback(function (e) {
     console.log("from showDropdown", e.target);
-    // if (e.target !== e.currentTarget) return;
     setHidden(false);
     console.log("e.target", e.target);
-    // e.stopPropagation();
   });
 
   const hideDropdown = useCallback(function (e) {
     console.log("from hideDropdown", e.target);
-    // if (e.target !== e.currentTarget) return;
     setHidden(true);
     console.log("e.target", e.target);
-    // e.stopPropagation();
   });
 
   const toggleDropdown = useCallback(function (e) {
     console.log("from toggleDropdown", e.target);
-    // if (e.target !== e.currentTarget) return;
     setHidden((hidden) => !hidden);
     console.log("e.target", e.target);
-    // e.stopPropagation();
   });
 
   //
 
   console.log("dropdownMenuRef", dropdownMenuRef);
 
-  const useAddEventListenersWithArguments = useCallback((ref, condition) =>
-    useAddEventListeners(
-      ref,
-      dropdownShowEvent,
-      dropdownHideEvent,
-      showDropdown,
-      hideDropdown,
-      toggleDropdown,
-      condition,
-    ),
+  const useAddEventListenersWithArguments = useCallback(
+    (ref, dropdownShowEvent, dropdownHideEvent, condition, capture) =>
+      useAddEventListeners(
+        ref,
+        dropdownShowEvent,
+        dropdownHideEvent,
+        showDropdown,
+        hideDropdown,
+        toggleDropdown,
+        condition,
+        capture,
+      ),
   );
-
-  useAddEventListenersWithArguments(dropdownMenuRef, !withWrapper);
+  useClickOutside(dropdownWrapperRef, (e) => {
+    if (hideOnUnfocus) hideDropdown(e);
+  });
+  useAddEventListenersWithArguments(
+    dropdownMenuRef,
+    "click",
+    "click",
+    !withWrapper,
+  );
+  useAddEventListenersWithArguments(
+    dropdownWrapperRef,
+    dropdownShowEvent,
+    dropdownHideEvent,
+  );
   console.log("hidden", hidden);
 
   return withWrapper ? (
@@ -145,6 +171,7 @@ function Dropdown({
       hideOnUnfocus={hideOnUnfocus}
       hideDropdown={() => setHidden(true)}
       className={className}
+      ref={dropdownWrapperRef}
     >
       {dropdownMenu}
       {!hidden ? (

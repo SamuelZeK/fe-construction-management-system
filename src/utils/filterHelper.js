@@ -27,18 +27,11 @@ function selectableObjsOf(array) {
   array = [...array];
   function toggled(i) {
     if (i != undefined) {
-      console.log("turning a specific one on/off");
-      console.log("array before", JSON.stringify(this));
       this[i].checked = !this[i].checked;
-      console.log("array after", JSON.stringify(this));
     } else {
       if (this.all) {
-        console.log("turning them all off");
-        console.log("array before", JSON.stringify(this));
         this.forEach((v, i) => (this[i].checked = false));
-        console.log("array after", JSON.stringify(this));
       } else {
-        console.log("turning them all on");
         this.forEach((v, i) => (this[i].checked = true));
       }
     }
@@ -48,6 +41,13 @@ function selectableObjsOf(array) {
   array = array.map((obj) => {
     if (obj.checked == undefined) obj.checked = true;
     return obj;
+  });
+
+  Object.defineProperty(array, "count", {
+    enumerable: false,
+    get: function () {
+      return this.reduce((total, element) => total + element.checked, 0);
+    },
   });
 
   Object.defineProperty(array, "any", {
@@ -72,11 +72,14 @@ function selectableObjsOf(array) {
 function filterObjOf(object) {
   function deepCopy(object) {
     let newObj = {};
-    for (let objKey in object) {
-      newObj[objKey] = {};
-      newObj[objKey].check = object[objKey].check;
-      newObj[objKey].values = JSON.parse(JSON.stringify(object[objKey].values));
-    }
+    for (let objKey in object)
+      newObj[objKey] = {
+        check: object[objKey].check,
+        values: JSON.parse(JSON.stringify(object[objKey].values)),
+      };
+    // newObj[objKey].check = object[objKey].check;
+    // newObj[objKey].values = JSON.parse(JSON.stringify(object[objKey].values));
+    // }
     return newObj;
   }
   object = deepCopy(object);
@@ -88,7 +91,6 @@ function filterObjOf(object) {
   }
 
   function toggled(toggleFilterCategory, toggleFilterCategoryValue) {
-    // let obj = filterObjOf(JSON.parse(JSON.stringify(this)));
     let obj = this;
     if (toggleFilterCategory == undefined) {
       obj.setAll(!obj.all);
@@ -120,8 +122,6 @@ function filterObjOf(object) {
     enumerable: false,
     value: toggled,
   });
-  const props = [];
-  for (let prop in object) props.push(prop);
   return object;
 }
 

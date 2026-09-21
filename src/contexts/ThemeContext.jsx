@@ -1,4 +1,10 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useLayoutEffect,
+} from "react";
 
 const ThemeContext = createContext("system");
 
@@ -7,7 +13,7 @@ function ThemeContextProvider({ children }) {
   const mediaQueryList = window.matchMedia("(prefers-color-scheme: dark)");
 
   function changeTheme(colorTheme) {
-    setColorTheme(colorTheme);
+    setTheme(colorTheme);
   }
 
   useEffect(() => {

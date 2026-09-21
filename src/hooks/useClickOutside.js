@@ -4,7 +4,7 @@ function useClickOutside(ref, onClickOutside) {
   const handleOnClickOutside = (e) => {
     const element = ref.current;
     if (element && !element.contains(e.target))
-      onClickOutside && onClickOutside();
+      onClickOutside && onClickOutside(e);
   };
   return useEffect(() => {
     document.addEventListener("click", handleOnClickOutside, true);

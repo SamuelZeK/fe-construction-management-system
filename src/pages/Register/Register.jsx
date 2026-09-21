@@ -3,7 +3,7 @@ import logo from "../../assets/yellow-hat.png";
 import { useState, useEffect } from "react";
 import useStoreContext from "../../hooks/useStoreContext";
 
-function Register() {
+function Register({ role }) {
   const backendAPI = import.meta.env.VITE_BACKEND_API;
   const [sentLinkTo, setSentLinkTo] = useState("");
   const [error, setError] = useState("");

@@ -8,6 +8,7 @@ import initialFilterOptions from "../../config/filters/contractorFilters.js";
 import FilterOptions from "../../components/FilterOptions/FilterOptions.jsx";
 import Header from "../../components/Header/Header.jsx";
 import ItemListWithFilter from "../../components/ItemListWithFilter/ItemListWithFilter.jsx";
+import AppShell from "../../components/AppShell/AppShell.jsx";
 import "./Contractors.css";
 import useSelectable from "../../hooks/useSelectable.js";
 import useStoreContext from "../../hooks/useStoreContext.js";
@@ -53,6 +54,29 @@ function Contractors(options = {}) {
     );
   };
 
+  const addNewContractorButton = (
+    <button className="add-new-contractor">Add new contractor</button>
+  );
+
+  const activateContractorButton = (
+    <button className="activate-contractor">Activate contractor</button>
+  );
+
+  const assignContractorButton = (
+    <button className="assign-contractor">Assign contractor</button>
+  );
+
+  console.log("selectableContractors.count", selectableContractors.count);
+
+  const actionMenus = [
+    { when: () => selectableContractors.any, elem: activateContractorButton },
+    {
+      when: () => selectableContractors.count == 1,
+      elem: assignContractorButton,
+    },
+    { when: () => true, elem: addNewContractorButton },
+  ];
+
   useEffect(() => {
     const func = async () => {
       console.log("here are the contractors", await getContractors());
@@ -62,26 +86,27 @@ function Contractors(options = {}) {
   });
 
   return (
-    <>
-      <Header />
-      <div className="contractors">
-        <h2>Cr ews</h2>
-        <div className="actions">
-          <button>Add Contractors</button>
-          <button>Give instructions</button>
-          <button>Deactivate accounts</button>
-        </div>
-        <ItemListWithFilter
-          items={selectableContractors}
-          itemFields={contractorFields}
-          itemsFieldWidth={itemsFieldWidth}
-          itemsListHeader={itemsListHeader}
-          onToggleItem={onToggleContractors}
+    <AppShell
+      className="contractors"
+      title={<span>Contractors</span>}
+      sidebar={
+        <FilterOptions
           onToggleFilterOption={onToggleFilterOption}
           filterOptions={filterOptions}
         />
-      </div>
-    </>
+      }
+      mainContent={
+        <ItemList
+          items={selectableContractors}
+          itemsListHeader={itemsListHeader}
+          itemFields={contractorFields}
+          itemsFieldWidth={itemsFieldWidth}
+          filterOptions={filterOptions}
+          onToggleItem={onToggleContractors}
+        />
+      }
+      actionMenus={actionMenus}
+    />
   );
 }
 
